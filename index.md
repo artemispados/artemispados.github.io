@@ -4,6 +4,9 @@
 <!--## Curriculum Vitae-->
 <!--<a href="/papers/ArtemisPados_CV.pdf">Click for Full CV</a>-->
 
+## Curriculum Vitae
+<a href="/papers/ArtemisPados_CV.pdf">Click for Full CV</a>
+
 ## Contact Me
 Email: [apados@mit.edu](mailto:apados@mit.edu?)
 LinkedIn: [Artemis Pados](https://www.linkedin.com/in/artemis-pados-2178921b4/)
