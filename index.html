@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artemis Anna Pados</title>
+  <meta name="description" content="Artemis Pados — MEng in EECS at MIT. Machine learning and data science.">
+  <meta name="author" content="Artemis Pados">
+  <meta property="og:title" content="Artemis Pados">
+  <meta property="og:description" content="MEng in EECS at MIT. Machine learning and data science.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://artemispados.github.io/">
+  <meta property="og:image" content="https://artemispados.github.io/images/headshot-web.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='28' fill='%23fff'%3EAP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+  <script>
+    // Apply saved / system theme before paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #141414;
+      --muted: #5f5f5f;
+      --faint: #9a9a9a;
+      --line: #e6e6e4;
+      --accent: #141414;
+      --accent-text: #ffffff;
+      --shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -12px rgba(0,0,0,.12);
+      --radius: 14px;
+      --max: 1040px;
+    }
+    [data-theme="dark"] {
+      --bg: #0e0e0f;
+      --surface: #161618;
+      --text: #ededed;
+      --muted: #a3a3a3;
+      --faint: #6b6b6b;
+      --line: #262628;
+      --accent: #ededed;
+      --accent-text: #0e0e0f;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -12px rgba(0,0,0,.6);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .3s ease, color .3s ease;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+    /* ---------- Nav ---------- */
+    header.nav {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s ease;
+    }
+    header.nav.scrolled { border-bottom-color: var(--line); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      text-decoration: none; font-size: 14.5px; color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; transition: color .2s, background-color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--text); background: var(--line); }
+    .theme-toggle {
+      margin-left: 8px; width: 36px; height: 36px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      display: grid; place-items: center; cursor: pointer; transition: transform .2s, border-color .2s;
+    }
+    .theme-toggle:hover { transform: rotate(18deg); border-color: var(--faint); }
+    .theme-toggle svg { width: 16px; height: 16px; }
+    [data-theme="dark"] .icon-moon, [data-theme="light"] .icon-sun { display: none; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 88px 0 72px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .85fr; gap: 64px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+    }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text); position: relative; }
+    .eyebrow .dot::after {
+      content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--text);
+      animation: pulse 2.4s ease-out infinite; opacity: 0;
+    }
+    @keyframes pulse { 0% { transform: scale(.6); opacity: .6; } 100% { transform: scale(1.8); opacity: 0; } }
+    h1 {
+      font-size: clamp(44px, 7vw, 76px); line-height: 1.02; letter-spacing: -.035em;
+      font-weight: 700; margin: 0 0 32px;
+    }
+    h1 .serif { font-family: Newsreader, Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+    .lede { font-size: 19px; color: var(--muted); max-width: 34ch; margin: 0 0 32px; }
+    .lede strong { color: var(--text); font-weight: 500; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-size: 15px; font-weight: 500; padding: 11px 18px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      transition: transform .2s ease, border-color .2s, background-color .2s, color .2s; cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--faint); }
+    .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+    .btn .arrow { transition: transform .2s ease; }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    .portrait {
+      position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 5;
+      box-shadow: var(--shadow); background: var(--line);
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform .4s cubic-bezier(.2,.7,.2,1);
+    }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+
+    /* ---------- Sections ---------- */
+    section.block { padding: 72px 0; border-top: 1px solid var(--line); }
+    .section-grid { display: grid; grid-template-columns: 220px 1fr; gap: 48px; }
+    .section-label {
+      font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--faint);
+      padding-top: 6px;
+    }
+    .section-label .num { color: var(--muted); margin-right: 10px; font-variant-numeric: tabular-nums; }
+    h2 { font-size: 30px; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 18px; font-weight: 600; }
+    .prose p { margin: 0 0 16px; color: var(--muted); max-width: 62ch; }
+    .prose p strong { color: var(--text); font-weight: 500; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .tag {
+      font-size: 13.5px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+      color: var(--muted); background: var(--surface);
+    }
+
+    /* CV card */
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .cv-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 24px; flex-wrap: wrap; }
+    .cv-file { display: flex; align-items: center; gap: 14px; }
+    .cv-icon {
+      width: 44px; height: 52px; border-radius: 8px; border: 1px solid var(--line); position: relative;
+      display: grid; place-items: end center; padding-bottom: 7px; font-size: 10px; font-weight: 700; color: var(--muted);
+      background: var(--bg);
+    }
+    .cv-icon::before {
+      content: ""; position: absolute; top: -1px; right: -1px; width: 14px; height: 14px;
+      background: linear-gradient(225deg, var(--bg) 50%, var(--line) 50%); border-bottom-left-radius: 4px;
+    }
+    .cv-file .name { font-weight: 600; }
+    .cv-file .meta { font-size: 14px; color: var(--faint); }
+    .cv-preview {
+      display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.7,.2,1);
+      border-top: 1px solid transparent;
+    }
+    .cv-preview.open { grid-template-rows: 1fr; border-top-color: var(--line); }
+    .cv-preview > div { overflow: hidden; }
+    .cv-preview iframe { width: 100%; height: 78vh; border: 0; display: block; background: #fff; }
+
+    /* Beyond */
+    .beyond { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+    .beyond figure { margin: 0; }
+    .beyond figcaption { margin-top: 12px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+    .photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--shadow); background: var(--line); }
+    .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .photo:hover img { transform: scale(1.04); }
+
+    /* Contact */
+    .contact-list { display: grid; gap: 12px; max-width: 560px; }
+    .contact-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); text-decoration: none; transition: border-color .2s, transform .2s;
+    }
+    a.contact-row:hover, .contact-row:hover { border-color: var(--faint); transform: translateY(-2px); }
+    .contact-row .k { font-size: 13px; color: var(--faint); text-transform: uppercase; letter-spacing: .06em; }
+    .contact-row .v { font-weight: 500; word-break: break-all; }
+    .icon-btn {
+      flex: none; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--text); display: grid; place-items: center; cursor: pointer;
+      transition: background-color .2s, color .2s;
+    }
+    .icon-btn:hover { background: var(--accent); color: var(--accent-text); }
+    .icon-btn svg { width: 15px; height: 15px; }
+
+    footer { padding: 40px 0 56px; color: var(--faint); font-size: 14px; border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .to-top { text-decoration: none; }
+    .to-top:hover { color: var(--text); }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px);
+      background: var(--accent); color: var(--accent-text); font-size: 14px; font-weight: 500;
+      padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
+      transition: opacity .25s, transform .25s; z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal.d1 { transition-delay: .08s; } .reveal.d2 { transition-delay: .16s; } .reveal.d3 { transition-delay: .24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .portrait { transform: none !important; }
+      .eyebrow .dot::after { animation: none; }
+    }
+
+    @media (max-width: 860px) {
+      .hero { padding: 48px 0 56px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .portrait { max-width: 380px; order: -1; }
+      .section-grid { grid-template-columns: 1fr; gap: 16px; }
+      .beyond { gap: 14px; }
+      .nav-links a:not(.keep) { display: none; }
+      section.block { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">Artemis Pados</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#cv">CV</a>
+        <a href="#beyond">Beyond</a>
+        <a href="#contact" class="keep">Contact</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 class="reveal">Artemis Anna <span class="serif">Pados</span></h1>
+          <div class="actions reveal d1">
+            <a class="btn primary" href="/papers/ArtemisPados_CV.pdf" target="_blank" rel="noopener">
+              View CV
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn" href="mailto:apados@mit.edu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              Email
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/artemis-pados-2178921b4/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              LinkedIn
+            </a>
+            <a class="btn" href="https://scholar.google.com/citations?user=hNT9nagAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg>
+              Google Scholar
+            </a>
+          </div>
+        </div>
+        <div class="portrait reveal d1" id="portrait">
+          <img src="/images/headshot-web.jpg" alt="Portrait of Artemis Pados by the Charles River" width="900" height="1200" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="block" id="about">
+      <div class="wrap section-grid">
+        <div class="section-label reveal"><span class="num">01</span>About</div>
+        <div class="prose">
+          <h2 class="reveal">Career objectives</h2>
+          <p class="reveal d1">
+            I am an <strong>MEng student in EECS at MIT</strong>, having recently completed my bachelor's in EECS at MIT.
+            I will pursue a <strong>Ph.D. in Computer Science or Machine Learning</strong> and attempt an academic career thereafter.
+          </p>
+          <p class="reveal d2">
+            My research aims to unify the rigor of <strong>mathematical frameworks</strong> with the adaptivity of
+            <strong>machine learning</strong>, so that each can inform and strengthen the other.
+          </p>
+          <p class="reveal d3">
+            Beyond research, I genuinely enjoy <strong>teaching and mentoring</strong>, whether leading recitations at MIT
+            or working with young students who are just discovering an interest in STEM.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CV -->
+    <section class="block" id="cv">
+      <div class="wrap section-grid">
+        <div class="section-label reveal"><span class="num">02</span>CV</div>
+        <div>
+          <h2 class="reveal">Curriculum vitae</h2>
+          <div class="card reveal d1">
+            <div class="cv-head">
+              <div class="cv-file">
+                <div class="cv-icon">PDF</div>
+                <div>
+                  <div class="name">ArtemisPados_CV.pdf</div>
+                  <div class="meta">Full curriculum vitae</div>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn" id="cvToggle" aria-expanded="false" aria-controls="cvPreview">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span>Preview</span>
+                </button>
+                <a class="btn primary" href="/papers/ArtemisPados_CV.pdf" target="_blank" rel="noopener">
+                  Open
+                  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+              </div>
+            </div>
+            <div class="cv-preview" id="cvPreview">
+              <div><!-- iframe injected on first open --></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beyond -->
+    <section class="block" id="beyond">
+      <div class="wrap section-grid">
+        <div class="section-label reveal"><span class="num">03</span>Beyond Academics</div>
+        <div>
+          <div class="prose">
+            <h2 class="reveal">Outside of academics</h2>
+            <p class="reveal d1">You'll usually find me on the tennis court or in the kitchen.</p>
+          </div>
+          <div class="beyond">
+            <figure class="reveal d1">
+              <div class="photo">
+                <img src="/images/tennis-web.jpg" alt="Artemis Pados serving on a tennis court" width="900" height="1200" loading="lazy">
+              </div>
+              <figcaption>Tennis</figcaption>
+            </figure>
+            <figure class="reveal d2">
+              <div class="photo">
+                <img src="/images/cooking-web.jpg" alt="Artemis Pados holding a freshly baked pie in her kitchen" width="900" height="1200" loading="lazy">
+              </div>
+              <figcaption>Cooking</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="block" id="contact">
+      <div class="wrap section-grid">
+        <div class="section-label reveal"><span class="num">04</span>Contact</div>
+        <div>
+          <h2 class="reveal">Get in touch</h2>
+          <div class="contact-list">
+            <div class="contact-row reveal d1">
+              <a href="mailto:apados@mit.edu" style="text-decoration:none">
+                <div class="k">Email</div>
+                <div class="v">apados@mit.edu</div>
+              </a>
+              <button class="icon-btn" id="copyEmail" data-email="apados@mit.edu" aria-label="Copy email address" title="Copy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <a class="contact-row reveal d2" href="https://www.linkedin.com/in/artemis-pados-2178921b4/" target="_blank" rel="noopener">
+              <div>
+                <div class="k">LinkedIn</div>
+                <div class="v">Artemis Pados</div>
+              </div>
+              <span class="icon-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Artemis Pados</span>
+      <a class="to-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Theme toggle
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        localStorage.setItem("theme", next);
+      });
+
+      // Nav border on scroll
+      var nav = document.getElementById("nav");
+      var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); };
+      window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+      // Scroll reveal
+      var reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add("in"); });
+      }
+
+      // Active nav link
+      var links = document.querySelectorAll(".nav-links a[href^='#']");
+      var sections = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute("href")); });
+      if ("IntersectionObserver" in window) {
+        var so = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              links.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id); });
+            }
+          });
+        }, { rootMargin: "-45% 0px -50% 0px" });
+        sections.forEach(function (s) { if (s) so.observe(s); });
+      }
+
+      // Portrait tilt
+      var p = document.getElementById("portrait");
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce && matchMedia("(hover: hover)").matches) {
+        p.addEventListener("mousemove", function (e) {
+          var r = p.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+          p.style.setProperty("--ry", (x * 8).toFixed(2) + "deg");
+          p.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+        });
+        p.addEventListener("mouseleave", function () { p.style.setProperty("--rx", "0deg"); p.style.setProperty("--ry", "0deg"); });
+      }
+
+      // CV inline preview
+      var toggle = document.getElementById("cvToggle"), preview = document.getElementById("cvPreview");
+      toggle.addEventListener("click", function () {
+        var open = !preview.classList.contains("open");
+        if (open && !preview.querySelector("iframe")) {
+          var f = document.createElement("iframe");
+          f.src = "/papers/ArtemisPados_CV.pdf#view=FitH";
+          f.title = "CV preview";
+          preview.firstElementChild.appendChild(f);
+        }
+        preview.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", open);
+        toggle.querySelector("span").textContent = open ? "Hide preview" : "Preview";
+      });
+
+      // Copy email
+      var toast = document.getElementById("toast"), tt;
+      function showToast(msg) {
+        toast.textContent = msg; toast.classList.add("show");
+        clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove("show"); }, 1800);
+      }
+      document.getElementById("copyEmail").addEventListener("click", function () {
+        var email = this.dataset.email;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(email).then(function () { showToast("Email copied"); }, function () { showToast(email); });
+        } else { showToast(email); }
+      });
+    })();
+  </script>
+</body>
+</html>
